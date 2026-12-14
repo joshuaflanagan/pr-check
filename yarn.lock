@@ -7,7 +7,7 @@ serverless-pseudo-parameters@^2.4.0:
   resolved "https://registry.yarnpkg.com/serverless-pseudo-parameters/-/serverless-pseudo-parameters-2.4.0.tgz#bf5ebe6948f60bbf69c7dc2cf4bd2a5ee7dc6761"
   integrity sha512-lb9R62PUFdEAbbYH7pe1wzR7vtIpa8YI8OVcQ5LlLyE0+AxWG4bwEw33X5LE8+5oLwTy57Y/EevnxKnMeyiXxw==
 
-serverless-ruby-package@~3.2.0:
-  version "3.2.0"
-  resolved "https://registry.yarnpkg.com/serverless-ruby-package/-/serverless-ruby-package-3.2.0.tgz#79eec8add1c9c27b55ab3c4a385df6da31bdce55"
-  integrity sha512-GPXIwJft/rdcJOxeX7DCZ20iUXPqPcCDOJtF7ZIm4vo0XhyUt5rcgzFp671qgD+l14nXk3EjTF5tv1vBZxNEug==
+serverless-ruby-package@~3.3.0:
+  version "3.3.0"
+  resolved "https://registry.yarnpkg.com/serverless-ruby-package/-/serverless-ruby-package-3.3.0.tgz#2404e1cf3aa1298010cbfde2d5ed34f1d221d5cb"
+  integrity sha512-L4w4u+vgtiVhdY92Rp8cg8J8lksqU3+jQaw6c6kJUANn344lEszYgXZhM8LfuRc76EmvHyARC6O3DbOnhJlcCg==

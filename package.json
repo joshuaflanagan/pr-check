@@ -1,7 +1,7 @@
 {
   "licence": "MIT",
   "dependencies": {
-    "serverless-ruby-package": "~3.2.0"
+    "serverless-ruby-package": "~3.3.0"
   },
   "devDependencies": {
     "serverless-pseudo-parameters": "^2.4.0"
