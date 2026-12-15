@@ -1,0 +1,23 @@
+# Adds post-quantum key exchange to outgoing TLS connections. Loaded through
+# OPENSSL_CONF (serverless.yml).
+#
+# The Lambda runtime's OpenSSL supports X25519MLKEM768, but Amazon Linux 2023's
+# crypto policy doesn't offer it. This keeps that policy and puts X25519MLKEM768
+# in front of its list of groups. OpenSSL can't append to an included value, so
+# the rest of Groups is a copy of the policy's; spec/openssl_config_spec.rb
+# checks they match. The * sends a key share in the first message, so servers
+# that support it don't have to ask.
+#
+# To turn this off, remove OPENSSL_CONF. An empty or wrong path makes OpenSSL
+# skip the system policy altogether.
+openssl_conf = pq_init
+
+[pq_init]
+ssl_conf = pq_ssl
+
+[pq_ssl]
+system_default = pq_defaults
+
+[pq_defaults]
+.include /etc/crypto-policies/back-ends/opensslcnf.config
+Groups = *X25519MLKEM768:*X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192

@@ -50,6 +50,15 @@ Run the tests
 bundle exec rspec
 ```
 
+The TLS tests need Lambda's version of OpenSSL and Amazon Linux's crypto policy,
+so they skip elsewhere. To run everything in the Lambda image:
+
+```
+docker run --rm --platform linux/amd64 -v "$PWD":/app:ro --entrypoint bash \
+  public.ecr.aws/lambda/ruby:3.4 -c 'dnf install -y gcc gcc-c++ make tar findutils libffi-devel libyaml-devel &&
+    cp -R /app /tmp/app && cd /tmp/app && rm -rf .bundle vendor && bundle install && bundle exec rspec'
+```
+
 To debug a test, add `require "debug";debugger` in the code to create a breakpoint.
 
 
